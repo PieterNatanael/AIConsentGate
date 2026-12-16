@@ -145,10 +145,7 @@ private struct ConsentButtons: View {
     let onDecision: (ConsentDecision) -> Void
 
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 12) { buttons }
-            VStack(spacing: 12) { buttons }
-        }
+        EqualWidthButtonLayout(spacing: 12) { buttons }
         .buttonStyle(.bordered)
         .controlSize(.large)
     }

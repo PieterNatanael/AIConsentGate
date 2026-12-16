@@ -1,7 +1,358 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ privacy policy": {
+      "comment": "Link to the AI provider's privacy policy. %@ is the company name, for example Anthropic.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kebijakan privasi %@"
+          }
+        }
+      }
+    },
+    "AI consent history": {
+      "comment": "Name of the exported consent history file in the share sheet.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riwayat persetujuan AI"
+          }
+        }
+      }
+    },
+    "AI services": {
+      "comment": "Settings section header for third-party AI consent.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layanan AI"
+          }
+        }
+      }
+    },
+    "Allow": {
+      "comment": "Button that allows sending data to the AI provider.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izinkan"
+          }
+        }
+      }
+    },
+    "Allow sending data": {
+      "comment": "Switch that allows or stops sending data to the AI provider.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izinkan pengiriman data"
+          }
+        }
+      }
+    },
+    "Allow sending data to": {
+      "comment": "Shown above the AI provider's name on the consent screen.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izinkan pengiriman data ke"
+          }
+        }
+      }
+    },
+    "Allowed": {
+      "comment": "Consent status: the user allowed sending data.\nHistory entry: the user allowed sending data.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diizinkan"
+          }
+        }
+      }
+    },
+    "Allowed on %@.": {
+      "comment": "Consent status with date. %@ is the date the user allowed it.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diizinkan pada %@."
+          }
+        }
+      }
+    },
+    "Consent history": {
+      "comment": "Settings row that opens the list of past consent decisions.\nTitle of the consent history screen.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riwayat persetujuan"
+          }
+        }
+      }
+    },
+    "Declined": {
+      "comment": "History entry: the user tapped Not now.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ditolak"
+          }
+        }
+      }
+    },
+    "Disclosure version %lld": {
+      "comment": "History detail. %lld is the disclosure version number.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versi pemberitahuan %lld"
+          }
+        }
+      }
+    },
+    "Export": {
+      "comment": "Button that exports the consent history as a file.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekspor"
+          }
+        }
+      }
+    },
+    "Needs review": {
+      "comment": "Consent status: what is shared changed since the user agreed.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perlu ditinjau"
+          }
+        }
+      }
+    },
+    "No decisions yet": {
+      "comment": "Empty consent history title.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada keputusan"
+          }
+        }
+      }
+    },
+    "Not asked yet": {
+      "comment": "Consent status: the user hasn't been asked.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ditanyakan"
+          }
+        }
+      }
+    },
+    "Not now": {
+      "comment": "Button that declines sending data to the AI provider.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jangan Sekarang"
+          }
+        }
+      }
+    },
+    "Not sent: %@": {
+      "comment": "History detail. %@ is a list of data that was not sent.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak dikirim: %@"
+          }
+        }
+      }
+    },
+    "Nothing is sent to %@.": {
+      "comment": "VoiceOver hint for Not now. %@ is the provider, for example Anthropic (Claude).",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada yang dikirim ke %@."
+          }
+        }
+      }
+    },
+    "Off": {
+      "comment": "Consent status: the user declined or withdrew consent.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mati"
+          }
+        }
+      }
+    },
+    "Off since %@. Nothing is sent.": {
+      "comment": "Consent status with date. %@ is the date the user declined or withdrew.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mati sejak %@. Tidak ada yang dikirim."
+          }
+        }
+      }
+    },
+    "Our privacy policy": {
+      "comment": "Link to the app's privacy policy.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kebijakan privasi kami"
+          }
+        }
+      }
+    },
+    "Sends the data listed above to %@.": {
+      "comment": "VoiceOver hint for Allow. %@ is the provider, for example Anthropic (Claude).",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengirim data yang tercantum di atas ke %@."
+          }
+        }
+      }
+    },
+    "Sent: %@": {
+      "comment": "History detail. %@ is a list of data that was sent.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dikirim: %@"
+          }
+        }
+      }
+    },
+    "These services receive your data only after you allow it. Turn one off to stop sending data to it.": {
+      "comment": "Settings section footer explaining AI consent.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layanan ini hanya menerima data Anda setelah Anda mengizinkannya. Matikan salah satunya untuk berhenti mengirim data ke layanan tersebut."
+          }
+        }
+      }
+    },
+    "Turned off": {
+      "comment": "History entry: the user withdrew consent.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimatikan"
+          }
+        }
+      }
+    },
+    "What is not sent": {
+      "comment": "Heading above the list of data that stays private.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yang tidak dikirim"
+          }
+        }
+      }
+    },
+    "What is sent": {
+      "comment": "Heading above the list of data sent to the AI provider.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yang dikirim"
+          }
+        }
+      }
+    },
+    "What we send has changed since you agreed. Nothing is sent until you allow it again.": {
+      "comment": "Consent status when the disclosure changed after the user agreed.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data yang kami kirim telah berubah sejak Anda menyetujuinya. Tidak ada yang dikirim sampai Anda mengizinkannya lagi."
+          }
+        }
+      }
+    },
+    "What we send has changed since you last agreed. Please review it again.": {
+      "comment": "Notice on the consent screen when the disclosure was updated.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data yang kami kirim telah berubah sejak terakhir kali Anda menyetujuinya. Mohon tinjau kembali."
+          }
+        }
+      }
+    },
+    "You can change this anytime in Settings.": {
+      "comment": "Note under the consent details, telling users consent can be withdrawn.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda dapat mengubahnya kapan saja di Pengaturan."
+          }
+        }
+      }
+    },
+    "You haven't been asked yet. Nothing is sent.": {
+      "comment": "Consent status when the user hasn't decided.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda belum ditanya. Tidak ada yang dikirim."
+          }
+        }
+      }
+    },
+    "Your choices about sharing data with AI services will appear here.": {
+      "comment": "Empty consent history description.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilihan Anda tentang berbagi data dengan layanan AI akan muncul di sini."
+          }
+        }
+      }
+    }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }
