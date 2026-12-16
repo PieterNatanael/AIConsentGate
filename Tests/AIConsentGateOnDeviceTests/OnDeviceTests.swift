@@ -167,7 +167,7 @@ struct FallbackTests {
 struct OnDeviceLocalizationTests {
     // Reads a source file, which the iOS simulator may not be allowed to open.
     #if os(macOS)
-    @Test func everyExplanationHasIndonesian() throws {
+    @Test func everyExplanationIsTranslated() throws {
         let url = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("Sources/AIConsentGateOnDevice/Resources/Localizable.xcstrings")
@@ -175,10 +175,12 @@ struct OnDeviceLocalizationTests {
         let strings = try #require(json?["strings"] as? [String: [String: Any]])
         #expect(strings.count == 7)
         for (key, entry) in strings {
-            let id = (entry["localizations"] as? [String: Any])?["id"] as? [String: Any]
-            let unit = id?["stringUnit"] as? [String: String]
-            #expect(unit?["state"] == "translated" && unit?["value"]?.isEmpty == false,
-                    "Missing Indonesian for \"\(key)\"")
+            for language in AIConsentGateResources.languages where language != "en" {
+                let localization = (entry["localizations"] as? [String: Any])?[language] as? [String: Any]
+                let unit = localization?["stringUnit"] as? [String: String]
+                #expect(unit?["state"] == "translated" && unit?["value"]?.isEmpty == false,
+                        "Missing \(language) for \"\(key)\"")
+            }
         }
     }
 

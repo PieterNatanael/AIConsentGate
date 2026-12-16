@@ -29,7 +29,7 @@ Apps that send user text, photos or other personal data to a service such as Cla
 - **Settings section** to review and withdraw consent per provider.
 - **Optional local consent history** (what was agreed, which version, when), with JSON export. It stays on the device.
 - **Optional on-device fallback** with Apple's Foundation Models framework (iOS, macOS and visionOS 26+), with a user-facing reason when it isn't available.
-- **English and Indonesian** strings, VoiceOver labels and hints, Dynamic Type up to the largest accessibility sizes, light and dark mode, iPhone, iPad, Mac and Vision Pro.
+- **Translated into 11 languages** (English, Indonesian, Spanish, French, German, Brazilian Portuguese, Japanese, Korean, Simplified Chinese, Italian and Dutch), VoiceOver labels and hints, Dynamic Type up to the largest accessibility sizes, light and dark mode, iPhone, iPad, Mac and Vision Pro.
 
 ## Requirements
 
@@ -190,7 +190,7 @@ You can also replace the whole sheet. Your view gets the request and a `respond`
 
 ### Localization
 
-The kit includes English and Indonesian. iOS picks the language from the languages **your app** supports, so the kit's Indonesian appears only if your app also lists Indonesian in its localizations. Your disclosure text comes from your app, so translate it in your own String Catalog.
+The kit's own text is translated into English, Indonesian, Spanish, French, German, Brazilian Portuguese, Japanese, Korean, Simplified Chinese, Italian and Dutch. iOS picks the language from the languages **your app** supports, so a translation appears only if your app also lists that language in its localizations. Your disclosure text comes from your app, so translate it in your own String Catalog.
 
 ## Passing App Review: a checklist
 
@@ -264,7 +264,7 @@ AIConsentGate takes a narrower approach:
 - **"Not now" and "closed the sheet" are different**, so a swipe doesn't count as a refusal.
 - **Local consent history** with export.
 - **On-device fallback** with Apple's Foundation Models, including language checks.
-- **English and Indonesian** included.
+- **11 languages** included, Indonesian among them.
 
 ## Demo app
 

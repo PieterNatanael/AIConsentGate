@@ -50,26 +50,38 @@ struct LocalizationTests {
         #expect(catalog.strings.count >= 30)
     }
 
-    @Test func everyStringHasIndonesian() throws {
+    @Test(arguments: AIConsentGateResources.languages.filter { $0 != "en" })
+    func everyStringIsTranslated(into language: String) throws {
         let catalog = try StringCatalog.load()
         for key in catalog.strings.keys.sorted() {
-            let value = catalog.translation(of: key, in: "id")
-            #expect(value?.isEmpty == false, "Missing Indonesian for \"\(key)\"")
+            let value = catalog.translation(of: key, in: language)
+            #expect(value?.isEmpty == false, "Missing \(language) for \"\(key)\"")
             if let value {
                 #expect(Self.placeholders(value) == Self.placeholders(key),
-                        "Placeholders differ in Indonesian for \"\(key)\"")
+                        "Placeholders differ in \(language) for \"\(key)\"")
             }
         }
     }
 
     #endif
 
-    @Test func builtBundleServesIndonesian() throws {
-        let path = try #require(AIConsentGateResources.bundle.path(forResource: "id", ofType: "lproj"),
-                                "The built bundle has no id.lproj")
+    /// "Not now" in each language, as the built bundle serves it.
+    static let notNow: [String: String] = [
+        "id": "Jangan Sekarang", "es": "Ahora no", "fr": "Plus tard", "de": "Nicht jetzt", "pt-BR": "Agora não",
+        "ja": "今はしない", "ko": "나중에", "zh-Hans": "以后", "it": "Non ora", "nl": "Niet nu",
+    ]
+
+    @Test(arguments: AIConsentGateResources.languages.filter { $0 != "en" })
+    func builtBundleServes(_ language: String) throws {
+        let path = try #require(AIConsentGateResources.bundle.path(forResource: language, ofType: "lproj"),
+                                "The built bundle has no \(language).lproj")
+        let bundle = try #require(Bundle(path: path))
+        #expect(bundle.localizedString(forKey: "Not now", value: nil, table: nil) == Self.notNow[language])
+    }
+
+    @Test func indonesianFormatsKeepTheirPlaceholder() throws {
+        let path = try #require(AIConsentGateResources.bundle.path(forResource: "id", ofType: "lproj"))
         let indonesian = try #require(Bundle(path: path))
-        #expect(indonesian.localizedString(forKey: "Allow", value: nil, table: nil) == "Izinkan")
-        #expect(indonesian.localizedString(forKey: "Not now", value: nil, table: nil) == "Jangan Sekarang")
         #expect(indonesian.localizedString(forKey: "Allowed on %@.", value: nil, table: nil) == "Diizinkan pada %@.")
     }
 }
