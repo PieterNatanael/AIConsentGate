@@ -13,14 +13,38 @@ import SwiftUI
 /// }
 /// ```
 ///
+/// To match your other sections, give your own heading and footer views. Each
+/// closure receives the kit's text, already translated, so you only style it:
+///
+/// ```swift
+/// AIConsentSettingsSection(consent) { title in
+///     MySectionHeading(title)
+/// } footer: { note in
+///     Text(note).font(.footnote)
+/// }
+/// ```
+///
 /// App Review guideline 5.1.1(ii) asks for "an easily accessible and
 /// understandable way to withdraw consent"; this section is that way.
-public struct AIConsentSettingsSection: View {
+public struct AIConsentSettingsSection<Header: View, Footer: View>: View {
     private let manager: AIConsentManager
+    private let header: (String) -> Header
+    private let footer: (String) -> Footer
 
-    /// Creates the section.
-    public init(_ manager: AIConsentManager) {
+    /// Creates the section with your own heading and footer.
+    ///
+    /// - Parameters:
+    ///   - manager: The app's consent manager.
+    ///   - header: Builds the heading from the kit's title ("AI services").
+    ///   - footer: Builds the footer from the kit's note about turning services off.
+    public init(
+        _ manager: AIConsentManager,
+        @ViewBuilder header: @escaping (_ title: String) -> Header,
+        @ViewBuilder footer: @escaping (_ note: String) -> Footer
+    ) {
         self.manager = manager
+        self.header = header
+        self.footer = footer
     }
 
     public var body: some View {
@@ -45,12 +69,41 @@ public struct AIConsentSettingsSection: View {
                 }
             }
         } header: {
-            Text("AI services", bundle: #bundle,
-                 comment: "Settings section header for third-party AI consent.")
+            header(AIConsentSettingsText.title)
         } footer: {
-            Text("These services receive your data only after you allow it. Turn one off to stop sending data to it.", bundle: #bundle,
-                 comment: "Settings section footer explaining AI consent.")
+            footer(AIConsentSettingsText.note)
         }
+    }
+}
+
+extension AIConsentSettingsSection where Header == Text, Footer == Text {
+    /// Creates the section with the kit's heading and footer.
+    public init(_ manager: AIConsentManager) {
+        self.init(manager) { Text(verbatim: $0) } footer: { Text(verbatim: $0) }
+    }
+}
+
+extension AIConsentSettingsSection where Footer == Text {
+    /// Creates the section with your own heading and the kit's footer.
+    ///
+    /// - Parameters:
+    ///   - manager: The app's consent manager.
+    ///   - header: Builds the heading from the kit's title ("AI services").
+    public init(_ manager: AIConsentManager, @ViewBuilder header: @escaping (_ title: String) -> Header) {
+        self.init(manager, header: header) { Text(verbatim: $0) }
+    }
+}
+
+/// The section's heading and footer text, translated from the kit's catalog.
+enum AIConsentSettingsText {
+    static var title: String {
+        String(localized: "AI services", bundle: #bundle,
+               comment: "Settings section header for third-party AI consent.")
+    }
+
+    static var note: String {
+        String(localized: "These services receive your data only after you allow it. Turn one off to stop sending data to it.",
+               bundle: #bundle, comment: "Settings section footer explaining AI consent.")
     }
 }
 

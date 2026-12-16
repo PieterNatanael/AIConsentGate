@@ -80,6 +80,22 @@ extension AIConsentManager {
     }
 }
 
+#Preview("Settings – your own heading") {
+    @Previewable @State var manager = AIConsentManager.preview()
+    NavigationStack {
+        Form {
+            AIConsentSettingsSection(manager) { title in
+                Text(title.uppercased())
+                    .font(.caption.weight(.heavy))
+                    .tracking(1.5)
+            } footer: { note in
+                Text(note).font(.footnote).italic()
+            }
+        }
+        .navigationTitle("Settings")
+    }
+}
+
 #Preview("Detail") {
     @Previewable @State var manager = AIConsentManager.preview()
     NavigationStack {

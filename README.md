@@ -48,7 +48,7 @@ Or add it to `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/PieterNatanael/AIConsentGate", from: "1.0.0"),
+    .package(url: "https://github.com/PieterNatanael/AIConsentGate", from: "1.2.0"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -130,6 +130,16 @@ Form {
 
 Each provider gets a row with its status ("Allowed", "Off", "Not asked yet", "Needs review") and a detail screen with an on/off switch and the full disclosure. With history turned on, the section also links to the consent history.
 
+To match the rest of your Settings, give the section your own heading and footer. The closures receive the kit's text, already translated:
+
+```swift
+AIConsentSettingsSection(consent) { title in
+    MySectionHeading(title)
+} footer: { note in
+    Text(note).font(.footnote)
+}
+```
+
 ### Keep a consent history (optional)
 
 ```swift
@@ -190,7 +200,7 @@ You can also replace the whole sheet. Your view gets the request and a `respond`
 
 ### Localization
 
-The kit's own text is translated into English, Indonesian, Spanish, French, German, Brazilian Portuguese, Japanese, Korean, Simplified Chinese, Italian and Dutch. iOS picks the language from the languages **your app** supports, so a translation appears only if your app also lists that language in its localizations. Your disclosure text comes from your app, so translate it in your own String Catalog.
+The kit's own text is translated into English, Indonesian, Spanish, French, German, Brazilian Portuguese, Japanese, Korean, Simplified Chinese, Italian and Dutch. iOS picks the language from the languages **your app** supports, so a translation appears only if your app also lists that language in its localizations. Your disclosure text comes from your app, so translate it in your own String Catalog. The Indonesian text speaks to the user as "kamu", the informal "you" most Indonesian consumer apps use, so it sits naturally next to an app written the same way.
 
 ## Passing App Review: a checklist
 
