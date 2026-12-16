@@ -278,9 +278,9 @@ swift test
 
 ## Author
 
-Made by **Pieter Natanael**, an iOS developer in Bali who builds AI features into iOS apps, including [Just Tell Me](TODO-APP-STORE-LINK), a reading app with Claude-powered summaries and read-aloud.
+Made by **Pieter Natanael**, an iOS developer in Bali who builds AI features into iOS apps, including **Just Tell Me** ([iPhone and iPad](https://gogoodmood.com/apps/en/just-tell-me/), [Mac](https://apps.apple.com/app/id6476756767?mt=12)), a reading app with Claude-powered summaries and read-aloud.
 
-Need help with an App Review rejection under 5.1.1 or 5.1.2, or want a private, App Store–ready AI feature in your app? [Hire me on Upwork](TODO-UPWORK-LINK).
+Need help with an App Review rejection under 5.1.1 or 5.1.2, or want a private, App Store–ready AI feature in your app? [Hire me on Upwork](https://www.upwork.com/freelancers/~0138970df6d9b345cf).
 
 - GitHub: [@PieterNatanael](https://github.com/PieterNatanael)
 
