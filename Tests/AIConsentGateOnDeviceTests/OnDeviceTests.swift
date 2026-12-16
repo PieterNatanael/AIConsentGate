@@ -189,7 +189,7 @@ struct OnDeviceLocalizationTests {
     @Test func explanationResolvesInIndonesian() {
         var resource = OnDeviceAvailability.unsupportedLanguage(.init(identifier: "id")).explanation
         resource.locale = Locale(identifier: "id")
-        #expect(String(localized: resource) == "Apple Intelligence belum mendukung bahasa Anda.")
+        #expect(String(localized: resource) == "Apple Intelligence belum mendukung bahasamu.")
 
         resource.locale = Locale(identifier: "en")
         #expect(String(localized: resource) == "Apple Intelligence doesn't support your language yet.")

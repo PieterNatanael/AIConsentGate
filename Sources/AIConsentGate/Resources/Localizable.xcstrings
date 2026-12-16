@@ -1520,7 +1520,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Layanan ini hanya menerima data Anda setelah Anda mengizinkannya. Matikan salah satunya untuk berhenti mengirim data ke layanan tersebut."
+            "value": "Layanan ini hanya menerima datamu setelah kamu mengizinkannya. Matikan salah satunya untuk berhenti mengirim data ke layanan itu."
           }
         },
         "it": {
@@ -1780,7 +1780,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Data yang kami kirim telah berubah sejak Anda menyetujuinya. Tidak ada yang dikirim sampai Anda mengizinkannya lagi."
+            "value": "Data yang kami kirim sudah berubah sejak kamu menyetujuinya. Tidak ada yang dikirim sampai kamu mengizinkannya lagi."
           }
         },
         "it": {
@@ -1845,7 +1845,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Data yang kami kirim telah berubah sejak terakhir kali Anda menyetujuinya. Mohon tinjau kembali."
+            "value": "Data yang kami kirim sudah berubah sejak terakhir kali kamu menyetujuinya. Tolong tinjau lagi."
           }
         },
         "it": {
@@ -1910,7 +1910,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anda dapat mengubahnya kapan saja di Pengaturan."
+            "value": "Kamu bisa mengubahnya kapan saja di Pengaturan."
           }
         },
         "it": {
@@ -1975,7 +1975,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anda belum ditanya. Tidak ada yang dikirim."
+            "value": "Kamu belum ditanya. Tidak ada yang dikirim."
           }
         },
         "it": {
@@ -2040,7 +2040,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pilihan Anda tentang berbagi data dengan layanan AI akan muncul di sini."
+            "value": "Pilihanmu tentang berbagi data dengan layanan AI akan muncul di sini."
           }
         },
         "it": {

@@ -63,6 +63,16 @@ struct LocalizationTests {
         }
     }
 
+    /// Indonesian speaks to the user as "kamu", like most Indonesian consumer
+    /// apps, never the formal "Anda", so the kit's lines match the app around them.
+    @Test func indonesianUsesTheInformalYou() throws {
+        let catalog = try StringCatalog.load()
+        for key in catalog.strings.keys.sorted() {
+            guard let value = catalog.translation(of: key, in: "id") else { continue }
+            #expect(!value.contains(/\bAnda\b/), "Formal \"Anda\" in Indonesian for \"\(key)\": \(value)")
+        }
+    }
+
     #endif
 
     /// "Not now" in each language, as the built bundle serves it.
