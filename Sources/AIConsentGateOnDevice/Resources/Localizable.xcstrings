@@ -1,0 +1,83 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Apple Intelligence doesn't support your language yet.": {
+      "comment": "On-device AI status: the user's language isn't supported.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence belum mendukung bahasa Anda."
+          }
+        }
+      }
+    },
+    "Apple Intelligence is still getting ready. Try again later.": {
+      "comment": "On-device AI status: the model is downloading.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence masih disiapkan. Coba lagi nanti."
+          }
+        }
+      }
+    },
+    "Apple Intelligence on this device is ready.": {
+      "comment": "On-device AI status: ready.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence di perangkat ini sudah siap."
+          }
+        }
+      }
+    },
+    "On-device AI isn't available right now.": {
+      "comment": "On-device AI status: unavailable for an unknown reason.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI di perangkat sedang tidak tersedia."
+          }
+        }
+      }
+    },
+    "This device doesn't support Apple Intelligence.": {
+      "comment": "On-device AI status: hardware not supported.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perangkat ini tidak mendukung Apple Intelligence."
+          }
+        }
+      }
+    },
+    "Turn on Apple Intelligence in Settings to use this feature on your device.": {
+      "comment": "On-device AI status: the user hasn't enabled Apple Intelligence.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nyalakan Apple Intelligence di Pengaturan untuk menggunakan fitur ini di perangkat Anda."
+          }
+        }
+      }
+    },
+    "Update your device's software to use this feature on your device.": {
+      "comment": "On-device AI status: the OS is too old.",
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perbarui perangkat lunak perangkat Anda untuk menggunakan fitur ini di perangkat Anda."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

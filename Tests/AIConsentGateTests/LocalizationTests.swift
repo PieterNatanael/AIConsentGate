@@ -41,6 +41,9 @@ struct LocalizationTests {
         string.matches(of: /%(?:\d+\$)?(?:lld|ld|d|@|f)/).map { String($0.output) }
     }
 
+    // The two catalog checks read source files, which the iOS simulator may not
+    // be allowed to open, so they run on macOS (`swift test`).
+    #if os(macOS)
     @Test func catalogIsEnglishAndNotEmpty() throws {
         let catalog = try StringCatalog.load()
         #expect(catalog.sourceLanguage == "en")
@@ -58,6 +61,8 @@ struct LocalizationTests {
             }
         }
     }
+
+    #endif
 
     @Test func builtBundleServesIndonesian() throws {
         let path = try #require(AIConsentGateResources.bundle.path(forResource: "id", ofType: "lproj"),
