@@ -14,7 +14,7 @@ let package = Package(
         .library(name: "AIConsentGate", targets: ["AIConsentGate"]),
     ],
     targets: [
-        .target(name: "AIConsentGate"),
+        .target(name: "AIConsentGate", resources: [.process("Resources")]),
         .testTarget(name: "AIConsentGateTests", dependencies: ["AIConsentGate"]),
     ]
 )

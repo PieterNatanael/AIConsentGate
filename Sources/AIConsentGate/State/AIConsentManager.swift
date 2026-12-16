@@ -48,8 +48,21 @@ public final class AIConsentManager {
     /// apply until the app quits.
     public private(set) var lastStorageError: (any Error)?
 
+    /// Questions waiting for the user, oldest first. The presenter shows the
+    /// first one; see ``currentRequest``.
+    public internal(set) var pendingRequests: [ConsentRequest] = []
+
     @ObservationIgnored private let store: any ConsentStore
     @ObservationIgnored private let now: () -> Date
+
+    /// Callers waiting for an answer, by request, then by caller.
+    @ObservationIgnored var waiters: [UUID: [UUID: CheckedContinuation<ConsentDecision, Never>]] = [:]
+    /// How many presenters are on screen.
+    @ObservationIgnored var presenterCount = 0
+    /// How long the gate waits for a presenter to appear before failing with
+    /// ``AIConsentError/noPresenter``. Covers views that start AI work before
+    /// the root view has appeared.
+    @ObservationIgnored var presenterGracePeriod: Duration = .seconds(1)
 
     /// Creates a manager and loads saved decisions.
     ///
