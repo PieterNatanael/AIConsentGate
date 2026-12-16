@@ -39,14 +39,29 @@ public struct OnDeviceModel: Sendable {
         #if canImport(FoundationModels)
         if #available(iOS 26, macOS 26, visionOS 26, *) {
             let model = SystemLanguageModel.default
-            return OnDeviceAvailability(
-                model.availability,
-                supportsLocale: model.supportsLocale(locale),
-                language: locale.language
-            )
+            let availability = model.availability
+            // Read the language list only when the model is available. We use
+            // `supportedLanguages` rather than `supportsLocale(_:)`: the latter
+            // is missing from early iOS 26 builds even though the SDK marks it
+            // 26.0, and calling it there crashes.
+            let supported = availability == .available
+                && Self.supports(locale.language, in: model.supportedLanguages)
+            return OnDeviceAvailability(availability, supportsLocale: supported, language: locale.language)
         }
         #endif
         return .unsupportedOS
+    }
+
+    /// Whether `language` is in `supported`, matching on language code and,
+    /// when both name one, script. Regions are ignored: a model that speaks
+    /// English handles en-ID as well as en-US.
+    static func supports(_ language: Locale.Language, in supported: Set<Locale.Language>) -> Bool {
+        guard let code = language.languageCode else { return false }
+        return supported.contains { candidate in
+            guard candidate.languageCode == code else { return false }
+            guard let script = language.script, let candidateScript = candidate.script else { return true }
+            return script == candidateScript
+        }
     }
 
     /// Generates a text reply on the device.

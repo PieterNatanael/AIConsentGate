@@ -36,6 +36,22 @@ struct OnDeviceAvailabilityTests {
     }
     #endif
 
+    @Test func languageMatching() {
+        // The 24 languages the model reported on macOS 27.2, in part.
+        let supported: Set<Locale.Language> = ["en", "en-GB", "zh", "zh-HK", "zh-TW", "pt", "es-419"]
+            .reduce(into: []) { $0.insert(Locale.Language(identifier: $1)) }
+        func supports(_ id: String) -> Bool {
+            OnDeviceModel.supports(Locale.Language(identifier: id), in: supported)
+        }
+        #expect(supports("en-US"))
+        #expect(supports("en-ID"))       // English speaker in Indonesia
+        #expect(supports("pt-BR"))
+        #expect(supports("zh-Hant-TW"))
+        #expect(!supports("id-ID"))      // Indonesian isn't supported
+        #expect(!supports("id"))
+        #expect(!supports("ms-MY"))
+    }
+
     @Test func onlyAvailableIsAvailable() {
         let all: [OnDeviceAvailability] = [
             .available, .deviceNotEligible, .appleIntelligenceNotEnabled, .modelNotReady,
