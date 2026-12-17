@@ -13,6 +13,9 @@ import SwiftUI
 /// }
 /// ```
 ///
+/// On macOS the rows open their pages in a sheet with a Done button instead,
+/// so the section also works in a `Settings` window, which has no back button.
+///
 /// To match your other sections, give your own heading and footer views. Each
 /// closure receives the kit's text, already translated, so you only style it:
 ///
@@ -50,22 +53,23 @@ public struct AIConsentSettingsSection<Header: View, Footer: View>: View {
     public var body: some View {
         Section {
             ForEach(manager.disclosures, id: \.provider.id) { disclosure in
-                NavigationLink {
-                    AIConsentDetailView(manager, provider: disclosure.provider)
-                } label: {
+                PageRow(title: Text(verbatim: disclosure.provider.displayName)) {
                     LabeledContent {
                         StatusText(status: manager.status(for: disclosure.provider))
                     } label: {
                         Text(verbatim: disclosure.provider.displayName)
                     }
+                } page: {
+                    AIConsentDetailView(manager, provider: disclosure.provider)
                 }
             }
             if manager.keepsHistory {
-                NavigationLink {
-                    AIConsentHistoryView(manager)
-                } label: {
+                PageRow(title: Text("Consent history", bundle: #bundle,
+                                    comment: "Title of the consent history screen.")) {
                     Text("Consent history", bundle: #bundle,
                          comment: "Settings row that opens the list of past consent decisions.")
+                } page: {
+                    AIConsentHistoryView(manager)
                 }
             }
         } header: {
@@ -92,6 +96,89 @@ extension AIConsentSettingsSection where Footer == Text {
     public init(_ manager: AIConsentManager, @ViewBuilder header: @escaping (_ title: String) -> Header) {
         self.init(manager, header: header) { Text(verbatim: $0) }
     }
+}
+
+/// A settings row that opens a page.
+///
+/// On iOS and visionOS it pushes the page onto the surrounding
+/// `NavigationStack`. On macOS it opens the page in a sheet with a Done
+/// button: a Mac `Settings` window keeps its toolbar for the tabs and shows no
+/// back button, so a pushed page there would leave the user stuck on it.
+struct PageRow<Label: View, Page: View>: View {
+    let title: Text
+    @ViewBuilder let label: Label
+    @ViewBuilder let page: () -> Page
+
+    #if os(macOS)
+    @State private var isShowingPage = false
+    #endif
+
+    var body: some View {
+        #if os(macOS)
+        Button {
+            isShowingPage = true
+        } label: {
+            HStack {
+                label
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .sheet(isPresented: $isShowingPage) {
+            PageSheet(title: title, page: page)
+        }
+        #else
+        NavigationLink(destination: page) { label }
+        #endif
+    }
+}
+
+#if os(macOS)
+/// A page from the settings section, in a sheet: its title, the page, and a
+/// Done button (Return or Esc closes it too).
+struct PageSheet<Page: View>: View {
+    let title: Text
+    let page: () -> Page
+
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(spacing: 0) {
+            title
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+                .padding(.vertical, 12)
+                .padding(.horizontal, 20)
+            Divider()
+            page()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .environment(\.aiConsentIsInSheet, true)
+            Divider()
+            HStack {
+                Spacer()
+                Button {
+                    dismiss()
+                } label: {
+                    Text("Done", bundle: #bundle, comment: "Closes a consent page opened from the settings section.")
+                }
+                .keyboardShortcut(.defaultAction)
+            }
+            .padding(12)
+        }
+        .frame(minWidth: 420, idealWidth: 520, minHeight: 300, idealHeight: 520)
+        .onExitCommand { dismiss() }
+    }
+}
+#endif
+
+extension EnvironmentValues {
+    /// True inside the macOS sheet the settings section opens, where the
+    /// page's toolbar isn't shown.
+    @Entry var aiConsentIsInSheet = false
 }
 
 /// The section's heading and footer text, translated from the kit's catalog.

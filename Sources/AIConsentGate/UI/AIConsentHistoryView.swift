@@ -11,6 +11,8 @@ import UniformTypeIdentifiers
 public struct AIConsentHistoryView: View {
     private let manager: AIConsentManager
 
+    @Environment(\.aiConsentIsInSheet) private var isInSheet
+
     /// Creates the history view.
     public init(_ manager: AIConsentManager) {
         self.manager = manager
@@ -40,20 +42,35 @@ public struct AIConsentHistoryView: View {
         .navigationTitle(Text("Consent history", bundle: #bundle,
                               comment: "Title of the consent history screen."))
         .toolbar {
-            if !manager.history.isEmpty, let data = try? manager.exportHistory() {
-                ToolbarItem {
-                    ShareLink(
-                        item: ConsentHistoryFile(data: data),
-                        preview: SharePreview(Text("AI consent history", bundle: #bundle,
-                                                   comment: "Name of the exported consent history file in the share sheet."))
-                    ) {
-                        Label {
-                            Text("Export", bundle: #bundle,
-                                 comment: "Button that exports the consent history as a file.")
-                        } icon: {
-                            Image(systemName: "square.and.arrow.up")
-                        }
-                    }
+            if !isInSheet {
+                ToolbarItem { exportLink }
+            }
+        }
+        // In the macOS sheet there is no toolbar: Export goes under the list.
+        .safeAreaInset(edge: .bottom) {
+            if isInSheet, !manager.history.isEmpty {
+                HStack {
+                    exportLink
+                    Spacer()
+                }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
+            }
+        }
+    }
+
+    @ViewBuilder private var exportLink: some View {
+        if !manager.history.isEmpty, let data = try? manager.exportHistory() {
+            ShareLink(
+                item: ConsentHistoryFile(data: data),
+                preview: SharePreview(Text("AI consent history", bundle: #bundle,
+                                           comment: "Name of the exported consent history file in the share sheet."))
+            ) {
+                Label {
+                    Text("Export", bundle: #bundle,
+                         comment: "Button that exports the consent history as a file.")
+                } icon: {
+                    Image(systemName: "square.and.arrow.up")
                 }
             }
         }

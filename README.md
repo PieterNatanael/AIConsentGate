@@ -130,6 +130,8 @@ Form {
 
 Each provider gets a row with its status ("Allowed", "Off", "Not asked yet", "Needs review") and a detail screen with an on/off switch and the full disclosure. With history turned on, the section also links to the consent history.
 
+On iOS and visionOS, put your settings in a `NavigationStack` so the rows can open their pages. On macOS the pages open in a sheet with a Done button, so the section also works in a `Settings` window, which has no back button for pages.
+
 To match the rest of your Settings, give the section your own heading and footer. The closures receive the kit's text, already translated:
 
 ```swift

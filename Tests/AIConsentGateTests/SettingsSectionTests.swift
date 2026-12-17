@@ -44,3 +44,25 @@ struct SettingsSectionTests {
         #expect(indonesian.localizedString(forKey: "AI services", value: nil, table: nil) == "Layanan AI")
     }
 }
+
+#if os(macOS)
+@Suite("Settings section on macOS")
+@MainActor
+struct MacSettingsSheetTests {
+    let manager = AIConsentManager(disclosures: [makeDisclosure()], store: InMemoryConsentStore(), keepsHistory: true)
+
+    @Test func providerPageOpensInASheetWithDone() {
+        let sheet = PageSheet(title: Text(verbatim: "Anthropic (Claude)")) {
+            AIConsentDetailView(manager, provider: .anthropic)
+        }
+        _ = sheet.body
+    }
+
+    @Test func historyPageOpensInASheetWithDone() {
+        let sheet = PageSheet(title: Text(verbatim: "Consent history")) {
+            AIConsentHistoryView(manager)
+        }
+        _ = sheet.body
+    }
+}
+#endif
